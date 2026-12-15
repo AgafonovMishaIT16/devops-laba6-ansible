@@ -4,7 +4,10 @@
 **Студент:** Агафонов Михаил
 **Группа:** ИТ-16-2024
 
-(Ссылка на репозиторий)[https://github.com/AgafonovMishaIT16/devops-lab6-ansible.git]
+---
+
+Ссылка на репозиторий:
+[лаба6](https://github.com/AgafonovMishaIT16/devops-lab6-ansible.git)
 
 ---
 
