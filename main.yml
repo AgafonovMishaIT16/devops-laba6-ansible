@@ -1,0 +1,32 @@
+---
+- name: Install nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Create sites folders
+  ansible.builtin.file:
+    path: "/var/www/{{ item }}/"
+    state: directory
+    mode: "0755"
+  loop: "{{ sites }}"
+
+- name: Copy index from template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "/var/www/{{ item }}/index.html"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ sites }}"
+
+- name: Copy vhost config from template
+  ansible.builtin.template:
+    src: vhost.conf.j2
+    dest: "/etc/nginx/conf.d/{{ item }}.conf"
+    owner: root
+    group: root
+    mode: "0644"
+  loop: "{{ sites }}"
+  notify: Restart nginx
