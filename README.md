@@ -1,0 +1,1 @@
+# devops-laba6-ansible
